@@ -1,0 +1,171 @@
+<div class="max-w-full mx-auto">
+  @if (loading()) {
+  <div
+    class="flex flex-col items-center justify-center min-h-[200px] text-gray-600"
+  >
+    <div
+      class="w-10 h-10 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin mb-4"
+    ></div>
+    <p>Loading periodic table...</p>
+  </div>
+  } @else if (error()) {
+  <div class="text-center text-red-600 p-5">
+    <p>{{ error() }}</p>
+    <button
+      (click)="loadPeriodicTable()"
+      class="mt-2.5 px-4 py-2 bg-blue-600 text-white border-none rounded cursor-pointer text-sm hover:bg-blue-800"
+    >
+      Try again
+    </button>
+  </div>
+  } @else {
+  <div class="w-full overflow-visible">
+    <h1
+      class="text-center font-extrabold mb-3 sm:mb-6 text-2xl sm:text-4xl lg:text-6xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-500 bg-clip-text text-transparent"
+    >
+      Periodic Table of Elements
+    </h1>
+
+    <div class="w-full overflow-y-visible pb-2">
+      <table
+        class="border-separate border-spacing-1 sm:border-spacing-2 lg:border-spacing-2 mx-auto min-w-max"
+      >
+        <tbody>
+          @for (period of table(); track $index; let periodIndex = $index) {
+          <tr class="overflow-visible">
+            @for (element of period; track $index; let groupIndex = $index) {
+            <td class="p-0.5 sm:p-1 lg:p-0.5 overflow-visible">
+              @if (element) {
+              <div [class]="getElementColor(element)">
+                <!-- Número Atômico - canto superior esquerdo em telas grandes -->
+                <div
+                  class="hidden lg:block text-sm xl:text-base font-bold absolute top-1 left-1 leading-none opacity-90 group-hover:text-xs group-hover:xl:text-sm"
+                >
+                  {{ element["AtomicNumber"] }}
+                </div>
+
+                <!-- Massa Atômica - canto superior direito em telas grandes -->
+                <div
+                  class="hidden lg:block text-xs xl:text-sm font-normal absolute top-1 right-1 leading-none opacity-80 group-hover:text-[11px] group-hover:xl:text-xs"
+                >
+                  {{ getFormattedAtomicMass(element["AtomicMass"]) }}
+                </div>
+
+                <!-- Número Atômico - acima do símbolo em telas pequenas/médias -->
+                <div
+                  class="block lg:hidden text-xs sm:text-xs md:text-sm font-bold leading-none opacity-90 mb-0.5 group-hover:text-[11px] group-hover:sm:text-[11px] group-hover:md:text-xs"
+                >
+                  {{ element["AtomicNumber"] }}
+                </div>
+
+                <!-- Símbolo - sempre visível, tamanho responsivo -->
+                <div
+                  class="text-sm sm:text-lg md:text-xl lg:text-3xl lg:mt-2.5 xl:text-4xl font-bold leading-none group-hover:text-sm group-hover:sm:text-lg group-hover:md:text-xl group-hover:lg:text-3xl group-hover:xl:text-4xl"
+                >
+                  {{ element["Symbol"] }}
+                </div>
+
+                <!-- Nome - apenas em telas médias e maiores -->
+                <div
+                  class="hidden md:block text-xs lg:text-sm lg:mt-0.5 xl:text-base text-center leading-none overflow-hidden text-ellipsis whitespace-nowrap max-w-[90%] opacity-90 group-hover:text-[10px] group-hover:lg:text-[11px] group-hover:xl:text-xs group-hover:whitespace-normal group-hover:overflow-visible group-hover:leading-tight group-hover:max-w-full group-hover:mt-1 group-hover:lg:mt-1"
+                >
+                  {{ element["Name"] }}
+                </div>
+              </div>
+              } @else {
+              <!-- Card de informações apenas na posição específica: período 1, grupo 8 (centro) -->
+              @if (periodIndex === 1 && groupIndex === 7) {
+              <app-ptdescription />
+              }
+              <!-- Bloco personalizado para Lantanídeos -->
+              @else if (periodIndex === 5 && groupIndex === 2) {
+              <div [class]="getCustomBlockColor('lanthanide')">
+                <!-- Número Atômico Range - canto superior esquerdo em telas grandes -->
+                <div
+                  class="hidden lg:block text-sm xl:text-base font-bold absolute top-1 left-1 leading-none opacity-90 group-hover:text-xs group-hover:xl:text-sm"
+                >
+                  57-71
+                </div>
+
+                <!-- Número Atômico Range - acima do símbolo em telas pequenas/médias -->
+                <div
+                  class="block lg:hidden text-xs sm:text-xs md:text-sm font-bold leading-none opacity-90 mb-0.5 group-hover:text-[11px] group-hover:sm:text-[11px] group-hover:md:text-xs"
+                >
+                  57-71
+                </div>
+
+                <!-- Símbolo - sempre visível, tamanho responsivo -->
+                <div
+                  class="text-sm sm:text-lg md:text-xl lg:text-3xl lg:mt-2.5 xl:text-4xl font-bold leading-none group-hover:text-sm group-hover:sm:text-lg group-hover:md:text-xl group-hover:lg:text-3xl group-hover:xl:text-4xl"
+                >
+                  La
+                </div>
+
+                <!-- Nome - apenas em telas médias e maiores -->
+                <div
+                  class="hidden md:block text-xs lg:text-sm lg:mt-0.5 xl:text-base text-center leading-none overflow-hidden text-ellipsis whitespace-nowrap max-w-[90%] opacity-90 group-hover:text-[10px] group-hover:lg:text-[11px] group-hover:xl:text-xs group-hover:whitespace-normal group-hover:overflow-visible group-hover:leading-tight group-hover:max-w-full group-hover:mt-1 group-hover:lg:mt-1"
+                >
+                  Lanthanides
+                </div>
+              </div>
+              }
+              <!-- Bloco personalizado para Actinídeos -->
+              @else if (periodIndex === 6 && groupIndex === 2) {
+              <div [class]="getCustomBlockColor('actinide')">
+                <!-- Número Atômico Range - canto superior esquerdo em telas grandes -->
+                <div
+                  class="hidden lg:block text-sm xl:text-base font-bold absolute top-1 left-1 leading-none opacity-90 group-hover:text-xs group-hover:xl:text-sm"
+                >
+                  89-103
+                </div>
+
+                <!-- Número Atômico Range - acima do símbolo em telas pequenas/médias -->
+                <div
+                  class="block lg:hidden text-xs sm:text-xs md:text-sm font-bold leading-none opacity-90 mb-0.5 group-hover:text-[11px] group-hover:sm:text-[11px] group-hover:md:text-xs"
+                >
+                  89-103
+                </div>
+
+                <!-- Símbolo - sempre visível, tamanho responsivo -->
+                <div
+                  class="text-sm sm:text-lg md:text-xl lg:text-3xl lg:mt-2.5 xl:text-4xl font-bold leading-none group-hover:text-sm group-hover:sm:text-lg group-hover:md:text-xl group-hover:lg:text-3xl group-hover:xl:text-4xl"
+                >
+                  Ac
+                </div>
+
+                <!-- Nome - apenas em telas médias e maiores -->
+                <div
+                  class="hidden md:block text-xs lg:text-sm lg:mt-0.5 xl:text-base text-center leading-none overflow-hidden text-ellipsis whitespace-nowrap max-w-[90%] opacity-90 group-hover:text-[10px] group-hover:lg:text-[11px] group-hover:xl:text-xs group-hover:whitespace-normal group-hover:overflow-visible group-hover:leading-tight group-hover:max-w-full group-hover:mt-1 group-hover:lg:mt-1"
+                >
+                  Actinides
+                </div>
+              </div>
+              } @else {
+              <div
+                class="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-19 lg:h-19 xl:w-22 xl:h-22 bg-transparent"
+              ></div>
+              } }
+            </td>
+            }
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8">
+      <app-ptelementsgroups
+        [activeFilter]="
+          activeFilter()?.type === 'group' ? activeFilter()!.value : null
+        "
+        (filterToggle)="toggleFilter($event)"
+      />
+
+      <app-ptfilter
+        [activeFilter]="activeFilter()"
+        (filterToggle)="onPropertyFilterToggle($event)"
+      />
+    </div>
+  </div>
+  }
+</div>

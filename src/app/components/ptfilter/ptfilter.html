@@ -1,0 +1,19 @@
+<div class="mt-4 sm:mt-7 p-2 sm:p-5 rounded-lg">
+  <h3 class="m-0 mb-2 sm:mb-4 text-lg sm:text-xl text-white font-bold">
+    Property Filters
+  </h3>
+  <div class="w-full grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
+    <!-- Electronegativity Filter -->
+    <div class="w-full">
+      <span
+        [class]="
+          getElectronegativityClasses() +
+          ' bg-gradient-to-br from-sky-500 from-10% via-sky-700 via-50% to-sky-900 to-100% ring ring-sky-400/80 shadow-lg shadow-sky-500/40 hover:shadow-md hover:ring-2 hover:ring-sky-500/90 hover:scale-105'
+        "
+        (click)="onElectronegativityClick()"
+      >
+        Electronegativity
+      </span>
+    </div>
+  </div>
+</div>
